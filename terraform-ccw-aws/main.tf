@@ -84,19 +84,19 @@ module "terraform-rds-aws" {
   TAG_PREFIX     = var.TAG_PREFIX
 }
 
-// EFS Module From CCW 
-module "terraform-efs-aws" {
-  // refer ./terraform-efs-aws module directory
-  source = "./terraform-efs-aws"
+# // EFS Module From CCW 
+# module "terraform-efs-aws" {
+#   // refer ./terraform-efs-aws module directory
+#   source = "./terraform-efs-aws"
 
-  // module variables
-  AWS_REGION         = var.AWS_REGION
-  VPC_ID             = data.aws_vpc.ccw-vpc.id
-  PRIVATE_SUBNET_IDS = data.aws_subnets.ccw-private-subnets.ids
-  NODE_SG_ID         = data.aws_security_group.ccw-worker-sg.id
-  EFS_CREATION_TOKEN = var.EFS_STORAGE_NAME
-  TAG_PREFIX         = var.TAG_PREFIX
-}
+#   // module variables
+#   AWS_REGION         = var.AWS_REGION
+#   VPC_ID             = data.aws_vpc.ccw-vpc.id
+#   PRIVATE_SUBNET_IDS = data.aws_subnets.ccw-private-subnets.ids
+#   NODE_SG_ID         = data.aws_security_group.ccw-worker-sg.id
+#   EFS_CREATION_TOKEN = var.EFS_STORAGE_NAME
+#   TAG_PREFIX         = var.TAG_PREFIX
+# }
 
 // Public Route53 public hosting zone 
 resource "aws_route53_zone" "ccw-route53-public-zone" {
@@ -115,8 +115,10 @@ module "terraform-security-aws" {
   // module variables
   NLB_ORIGIN  = var.NLB_ORIGIN_ID
   DOMAIN_NAME = var.DOMAIN_NAME
-  NLB_DNS_NAME    = aws_lb.ccw-nlb.dns_name
-  NLB_ARN         = aws_lb.ccw-nlb.arn
+  # NLB_DNS_NAME    = aws_lb.ccw-nlb.dns_name
+  NLB_DNS_NAME = "TEST-LB-628571720.us-east-2.elb.amazonaws.com"
+  # NLB_ARN         = aws_lb.ccw-nlb.arn
+  NLB_ARN         = "arn:aws:elasticloadbalancing:us-east-2:716747745721:loadbalancer/app/TEST-LB/1d41b239b89c160d"
   ROUTE53_ZONE_ID = aws_route53_zone.ccw-route53-public-zone.zone_id
   TAG_PREFIX      = var.TAG_PREFIX
 }

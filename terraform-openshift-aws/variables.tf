@@ -48,7 +48,7 @@ variable "multi_az" {
 }
 
 variable "worker_node_replicas" {
-  default     = 4 // updated
+  default     = 5 // updated
   description = "Number of worker nodes to provision. Single zone clusters need at least 2 nodes, multizone clusters need at least 3 nodes"
   type        = number
 }
@@ -56,7 +56,7 @@ variable "worker_node_replicas" {
 variable "aws_subnet_ids" {
   type        = list(any)
   description = "A list of either the public or public + private subnet IDs to use for the cluster blocks to use for the cluster"
-  default     = ["subnet-01234567890abcdef", "subnet-01234567890abcdef"]
+  default     = ["subnet-01234567890abcdef", "subnet-01234567890abcdef", "subnet-01234567890abcdef"]
 }
 
 variable "private_cluster" {
@@ -99,7 +99,7 @@ variable "single_nat_gateway" {
 #AWS Info
 variable "aws_region" {
   type    = string
-  default = "us-east-2" // updated
+  default = "us-east-1" // updated
 }
 
 variable "default_aws_tags" {
